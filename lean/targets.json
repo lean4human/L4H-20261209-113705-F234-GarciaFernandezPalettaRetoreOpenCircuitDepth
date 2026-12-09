@@ -24,6 +24,30 @@
           "value": "若公式成立，只需链长和负号非均匀参数的个数，即可确定相应电路类实现一个演化周期所需的最少门层数。"
         }
       },
+      "review": {
+        "boundary_cases": "The odd domain starts at N=3 and the even domain at N=2. At maximal sign counts the formulas give depth two. Both endpoint sign cases are included and site N never labels a bulk bond.",
+        "correspondence": {
+          "conclusion": "The class minimum is (N+3)/2−k for every admissible odd N,k and (N+4)/2−k for every admissible even N,k.",
+          "correspondence": "Right-to-left reading of the two products gives the frozen list's bond order. Strict layer order for shared sites is equivalent to scheduling by disjoint-support commutations. Each natural infimum is over a nonempty set in the guarded domain.",
+          "definitions": "Equations (33)–(34), (42), (53) and (54) fix site signs, gate supports and the normalized one-period order. Equation (59) and Fig. 6 explain the class and its depth variation.",
+          "hypotheses": "N and the number k of minus signs are natural numbers. The odd and even clauses require k>0 and have upper bounds (N−1)/2 and N/2 respectively. Placements are exactly the k-element subsets of the physical site interval.",
+          "reviewer": "site-review-l6z3x9YnNN1hf9arZe7WTPzsZpIAyc5Rr_jZFE1cUmo",
+          "scope": "The target covers both numbered minimum-depth equalities for the two signed inhomogeneities, measured in fundamental gate layers. Equations (61) and (63) describe proposed placements. The arbitrary-order integrability question and the three-type conjectures have their own statements.",
+          "source_statement": "Conjectures 1 and 2 are Eqs. (60) and (62) in §3.2.1, printed and PDF p. 19 of arXiv:2607.02093v1. They assert a least depth within each admissible fixed-count placement class."
+        },
+        "dependencies": "The frozen target imports Mathlib parity and natural lattices. The source correspondence uses §§3.1.1–3.2.1 and gate products (42) and (53). The downstream disproof separately imports the TrureTuring result.",
+        "domains": "Open chains at admitted natural lengths, sites 1 through N, all minus-sign subsets of the prescribed size, and natural layer counts for a list with N+1 fundamental gates.",
+        "evidence": {
+          "audit_sha256": "051faf9d07d4b1f251909ed7f2600253029cb6ba123da212b4a9b3b6714345d7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ce6fc952a93a91f04d2a83f1df65d786f92e3599fadf5542b52fb16b9bd5e1e0"
+        },
+        "nonvacuity": "Every count guard permits at least the first k sites as a placement. Giving each gate its own layer yields a feasible schedule. The independent N=11 and N=8 examples exercise both equalities.",
+        "preparer": "site-publication-37223421e680f2f394910972cdc19add987544ed",
+        "reviewer": "site-review-l6z3x9YnNN1hf9arZe7WTPzsZpIAyc5Rr_jZFE1cUmo",
+        "source_sha256": "da84575500b6a29e3265582a9bd16212fe65187473ae97472aa9660cd48d2375",
+        "target_digest": "4e007711b25dc669fa94f6dd98b8e800d5f36adadcf07b715cc9f1bda4a9378e"
+      },
       "source": {
         "authors": [
           "Miguel García Fernández",
@@ -36,7 +60,7 @@
         "revision": "37223421e680f2f394910972cdc19add987544ed",
         "sha256": "da84575500b6a29e3265582a9bd16212fe65187473ae97472aa9660cd48d2375"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4e007711b25dc669fa94f6dd98b8e800d5f36adadcf07b715cc9f1bda4a9378e"
     }
   }

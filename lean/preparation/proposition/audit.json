@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The largest bulk label is N−1, giving support {N−1,N}. The smallest chain admitted by the conjectures has two sites.",
+      "clause": "gate-supports",
+      "conclusion": "Each bulk gate acts on its indexed adjacent pair. The right boundary acts at site 1 and the left boundary at site N.",
+      "definitions": "The bulk support is the two-element finset {j,j+1}. The singleton lists {1} and {N} in the circuit definition give the support of each endpoint gate.",
+      "dependencies": "Page 12, Eqs. (33)–(34), introduces signed positions and U, K̃. Theorem 1 and Theorem 2 place the boundary operators on sites 1 and N.",
+      "hypotheses": "Sites are numbered from 1 through N. The sign at each site is determined by membership in S, and all other sites have sign +κ.",
+      "nonvacuity": "For N=2 the bulk support is {1,2} and therefore meets both endpoint supports, as in the two-site circuit.",
+      "quantifiers": "Each bulk position j ranges over the bonds from 1 to N−1, and the circuit includes one gate on each endpoint.",
+      "scope_and_credit": "The paper authors specify these fundamental gates. The target retains their supports to measure circuit depth under disjoint-site commutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In Eq. (53) the selected product ends at κ₋−1, excluding site N. The wider range in the other Lean branch still excludes N because N ∉ S.",
+      "clause": "gate-order",
+      "conclusion": "The time order has descending unselected bonds, the gate at site 1 and ascending selected bonds, with the gate at N at the prescribed end.",
+      "definitions": "The unselected bulk labels are filtered and reversed. The selected labels stay in increasing order. The two cases prepend or append the singleton support at N.",
+      "dependencies": "Eq. (33) orders n₁ through nκ₋ increasingly. The displayed products in Eqs. (42) and (53), and §3.1.2 steps 1 and 2, fix the orientation.",
+      "hypotheses": "Use the product of Eq. (42) if N is positive-signed and Eq. (53) if N is negative-signed. Read each operator product from right to left.",
+      "nonvacuity": "Fig. 6(a) and (b) have N=5 and S={2,4} or S={2,5}. These exercise both branches and give depths two and three.",
+      "quantifiers": "For each admissible N and each sign placement S, the only branch condition for the boundary order is membership of N in S.",
+      "scope_and_credit": "These are the paper authors' normalized one-period circuit geometries in Eq. (54), with the common scalar removed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since i<j<length gives both indices in range, the default value passed to getD has no effect. Zero layers fit only an empty gate list.",
+      "clause": "legal-layering",
+      "conclusion": "A fitting assignment orders every overlapping pair strictly. Stable sorting by layer can be achieved by adjacent swaps of disjoint gates, and a legal schedule yields such an assignment.",
+      "definitions": "Intersection nonemptiness is shared-site support. The map f numbers layers from zero, with f(i)<L for all existing gates.",
+      "dependencies": "Section 3.1.2 step 3 licenses disjoint-site commutations. The discussion spanning pp. 18–19 defines depth by the number of sequential layers.",
+      "hypotheses": "The gate list fixes the time order. Disjoint supports permit a swap, while overlapping supports require a strict order of layer numbers.",
+      "nonvacuity": "The assignment f(i)=i fits the list in length(w) layers. At N=5, S={2,4}, the two layers in Fig. 6(a) witness permitted parallelism.",
+      "quantifiers": "There exists a layer assignment for every valid list index, and the ordering check ranges over every in-bounds pair i<j.",
+      "scope_and_credit": "The support-order formulation captures the scheduling convention used for the paper's gate counts, with each listed gate kept as one operation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target circuits have N+1 gates for the admissible N, so their legal layer counts are positive. Empty arbitrary lists have depth zero.",
+      "clause": "circuit-depth",
+      "conclusion": "The result is the least feasible layer count for this individual list, as required before minimizing over site placements.",
+      "definitions": "Depth is the natural sInf of the set of legal layer counts. A nonempty subset of ℕ has a least member and that member is attained.",
+      "dependencies": "The least count uses Mathlib's natural-number lattice. The physical interpretation is the sequential layer count in the Fig. 6 discussion on pp. 18–19.",
+      "hypotheses": "RunsIn imposes the same support and order conditions at every tested L. The identity assignment gives a finite witness regardless of gate order.",
+      "nonvacuity": "For N=5 and two minus sites, the three Fig. 6 lists with S={2,4}, {2,5} and {1,2} have minimum layer counts 2, 3 and 4.",
+      "quantifiers": "For the given gate list w, the infimum ranges over natural layer counts L for which a legal schedule exists.",
+      "scope_and_credit": "The paper's depth counts fundamental gates in a period. The enlarged boundary gates of §3.3.2 belong to the separate effective-depth discussion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the largest permitted k the class remains nonempty. Placements containing site N are included, and k=0 is excluded by both conjecture guards.",
+      "clause": "fixed-count-minimum",
+      "conclusion": "The outer sInf is the attained minimum. Equality to a stated value requires both a placement attaining the value and a lower bound across the fixed-count class.",
+      "definitions": "Finset.Icc 1 N is the physical site interval, and Finset.card fixes the number of negative-signed sites. The comprehension collects the exact depth of each circuit.",
+      "dependencies": "Section 3.1.3 defines the fixed-N, fixed-κ₋ class and counts its geometries in Eq. (59). Section 3.2.1 minimizes within that class.",
+      "hypotheses": "The parity bounds imply 1≤k≤N. Each placement is used with the appropriate boundary order and the same definition of single-circuit depth.",
+      "nonvacuity": "The prefix subset {1,…,k} witnesses a nonempty placement class for every admitted pair. Each placement has a feasible finite schedule.",
+      "quantifiers": "For each admissible pair N,k, the outer infimum ranges over the depths of all site subsets S of cardinality k.",
+      "scope_and_credit": "The authors' fixed-count minimum is the recorded quantity. The unrestricted spectral minimum and the effective depth are discussed separately in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=1 admits no positive k. The first active case is N=3,k=1. At k=(N−1)/2 the equation gives the staggered depth two.",
+      "clause": "odd-formula",
+      "conclusion": "The requested equality is d_min(N,k)=(N+3)/2−k. On this domain the subtraction is ordinary because the larger term exceeds k.",
+      "definitions": "The left side is the class minimum defined over exactly k negative sites. The natural division (N+3)/2 is exact for odd N.",
+      "dependencies": "The class and depth definitions determine the left side. Equation (60) is the formula and Eq. (61) supplies the proposed odd-chain placement.",
+      "hypotheses": "The premises are Odd N, 0<k and k≤(N−1)/2, in agreement with Conjecture 1 on p. 19.",
+      "nonvacuity": "N=11,k=2 is admissible and the formula prescribes five. The placement with minus sites {4,8} has a four-layer schedule.",
+      "quantifiers": "The initial universal quantifiers range over all natural N and k. Odd N and the k inequalities impose exactly the admissible odd-chain domain.",
+      "scope_and_credit": "García Fernández, Paletta and Retore posed the odd formula and reported finite checks. TrureTuring separately gives the odd-chain counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Even predicate includes zero, but the k guard excludes N=0. The case N=2,k=1 is included, and k=N/2 predicts depth two.",
+      "clause": "even-formula",
+      "conclusion": "The requested equality is d_min(N,k)=(N+4)/2−k. The upper bound on k ensures natural subtraction agrees with integer subtraction.",
+      "definitions": "The left side is the same fixed-count minimum. The quotient (N+4)/2 is an integer on the even-chain domain.",
+      "dependencies": "Equation (62) states the even formula and Eq. (63) gives the proposed placement. Page 22 discusses the staggered case using Theorem 2.",
+      "hypotheses": "The premises are Even N, 0<k and k≤N/2, in agreement with Conjecture 2 on p. 19.",
+      "nonvacuity": "N=8,k=2 is admissible and the formula prescribes four. The placement with minus sites {3,6} has a three-layer schedule.",
+      "quantifiers": "The initial universal quantifiers range over all natural N and k. Even N and the k inequalities impose exactly the admissible even-chain domain.",
+      "scope_and_credit": "García Fernández, Paletta and Retore posed the even formula and reported finite checks. TrureTuring separately gives the even-chain counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first admissible odd and even chain lengths differ. Each branch includes its own maximal-count case and excludes zero minus sites.",
+      "clause": "combined-statement",
+      "conclusion": "The frozen target asserts both formulas positively. Its proof obligation can be discharged by a proof of the conjunction or a Lean proof of its negation.",
+      "definitions": "The two propositions are the class-minimum equalities in Eqs. (60) and (62), joined by Lean conjunction to express the manuscript's question about both.",
+      "dependencies": "The two declarations immediately above the target encode Eqs. (60) and (62). Equations (61) and (63) concern candidate attainments.",
+      "hypotheses": "Each branch keeps its original sign-count bound and uses the Theorem 1 or 2 circuit dictated by the chosen placement.",
+      "nonvacuity": "Examples at N=11 and N=8 exercise independent substantive clauses. Either counterexample refutes the conjunction, and the paired result refutes each formula.",
+      "quantifiers": "Each conjunct carries its own universal quantifiers and parity hypotheses. Their conjunction preserves the separate odd and even domains.",
+      "scope_and_credit": "The paper's title page and §3.2.1 identify the authors and assertions. The later formal counterexamples are credited to TrureTuring, issue 10379 and the corresponding result declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source gives finite checks through odd N=51 and even N=50. The two frozen conjectures retain their unbounded size quantifiers.",
+      "clause": "source-attribution",
+      "conclusion": "Equations (60) and (62) are the two conjectured formulas. The suggested placements and finite checks are evidence reported by the authors.",
+      "definitions": "The manuscript cites the title page for names and date, the two gate products for the circuits, and §3.2.1 for the minima.",
+      "dependencies": "The p. 1 title block confirms the title, all three names and 2 July 2026. Page 19 identifies Eqs. (60)–(63), and pp. 13–15 identify the gates.",
+      "hypotheses": "The hypotheses are the sign counts and parity conditions in Conjectures 1 and 2 and the open circuit constructions they invoke.",
+      "nonvacuity": "The figures at N=5 demonstrate distinct depths within one class. The later certificates at N=8 and N=11 give a witness against each universal equality.",
+      "quantifiers": "The citation identifies both universally quantified equations at the specified arXiv version and numbered section.",
+      "scope_and_credit": "Miguel García Fernández, Chiara Paletta and Ana L. Retore are the proposers. TrureTuring is credited for the separate formal result following issue 10379.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ce6fc952a93a91f04d2a83f1df65d786f92e3599fadf5542b52fb16b9bd5e1e0",
+  "repository": "lean4human/L4H-20261209-113705-F234-GarciaFernandezPalettaRetoreOpenCircuitDepth",
+  "reviewer_operation": "site-review-l6z3x9YnNN1hf9arZe7WTPzsZpIAyc5Rr_jZFE1cUmo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen target covers both equalities in Eqs. (60) and (62), in their original direction and over the entire parity-specific range. The least depth uses the same fundamental gates as the products (42) and (53) after the scalar normalization (54). Preserving the order of each shared-site pair is necessary, and stable sorting a valid assignment by layer exchanges only disjoint-site gates as allowed in §3.1.2. The definition minimizes first over feasible schedules and then over every placement of exactly k minus signs in the class counted by Eq. (59). Both sets have members for every guarded pair. Equations (61) and (63), §3.2.2 and Appendix D describe proposed or alternative placements. The two numbered equalities quantify over the full placement classes. The source's finite checks and TrureTuring's later counterexamples are credited separately.",
+  "source_digest": "da84575500b6a29e3265582a9bd16212fe65187473ae97472aa9660cd48d2375",
+  "target_id": "proposition"
+}

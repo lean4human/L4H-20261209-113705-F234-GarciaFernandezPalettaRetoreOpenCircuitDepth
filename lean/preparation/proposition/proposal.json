@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Number the sites $1,\\ldots,N$ and write $S$ for the set carrying $-\\kappa$. All other sites carry $+\\kappa$. Use the one-period circuit of Theorem 1 when $N\\notin S$ and Theorem 2 when $N\\in S$. The gate $U_{j,j+1}$ acts on sites $j,j+1$. The boundary gates $K_1^R$ and $\\widetilde K_N^L$ act on sites $1$ and $N$, respectively.",
+      "id": "gate-supports",
+      "lean_fragment": "/-- The sites acted on by the bulk gate U between sites j and j + 1. -/\ndef garciaFernandezOpenCircuitBulkSites (j : ℕ) : Finset ℕ := {j, j + 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rightmost factor acts first. In time order, the bulk gates with $j\\notin S$ run in decreasing order of $j$, followed by $K_1^R$ and the bulk gates with $j\\in S$ in increasing order of $j$. In both bulk lists $1\\le j<N$. The gate $\\widetilde K_N^L$ runs first if $N\\notin S$ and last if $N\\in S$.",
+      "id": "gate-order",
+      "lean_fragment": "/-- The gate supports in time order for the set S of sites carrying −κ.\nThe order is obtained by reading the products in (42) and (53) from right to left. -/\ndef garciaFernandezOpenCircuit (N : ℕ) (S : Finset ℕ) : List (Finset ℕ) :=\n  let bulkIndices := List.range' 1 (N - 1)\n  let descending :=\n    (bulkIndices.filter fun j => j ∉ S).reverse.map garciaFernandezOpenCircuitBulkSites\n  if N ∈ S then\n    descending ++ [{1}] ++\n      (bulkIndices.filter fun j => j ∈ S).map garciaFernandezOpenCircuitBulkSites ++ [{N}]\n  else\n    -- Here N is outside S, so the final filter introduces no gate on bond N.\n    [{N}] ++ descending ++ [{1}] ++\n      ((List.range' 1 N).filter fun j => j ∈ S).map garciaFernandezOpenCircuitBulkSites",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The depth of a gate list is the least number of sequential layers in which it fits. Gates with disjoint supports may share a layer. Whenever two gates share a site, the earlier gate in the original time order must be assigned a strictly earlier layer. The outer minimum runs over all sets $S\\subseteq\\{1,\\ldots,N\\}$ with $|S|=\\kappa_-$.",
+      "id": "legal-layering",
+      "lean_fragment": "/-- Every gate gets a layer below L. Gates sharing a site keep their time order. -/\ndef garciaFernandezOpenCircuitRunsIn (w : List (Finset ℕ)) (L : ℕ) : Prop :=\n  ∃ f : ℕ → ℕ, (∀ i < w.length, f i < L) ∧\n    ∀ j < w.length, ∀ i < j,\n      (w.getD i {1} ∩ w.getD j {1}).Nonempty → f i < f j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The depth of a gate list is the least number of sequential layers in which it fits. Gates with disjoint supports may share a layer. Whenever two gates share a site, the earlier gate in the original time order must be assigned a strictly earlier layer. The outer minimum runs over all sets $S\\subseteq\\{1,\\ldots,N\\}$ with $|S|=\\kappa_-$.",
+      "id": "circuit-depth",
+      "lean_fragment": "/-- The least layer count of this gate list. -/\nnoncomputable def garciaFernandezOpenCircuitDepth (w : List (Finset ℕ)) : ℕ :=\n  sInf {L | garciaFernandezOpenCircuitRunsIn w L}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The depth of a gate list is the least number of sequential layers in which it fits. Gates with disjoint supports may share a layer. Whenever two gates share a site, the earlier gate in the original time order must be assigned a strictly earlier layer. The outer minimum runs over all sets $S\\subseteq\\{1,\\ldots,N\\}$ with $|S|=\\kappa_-$.",
+      "id": "fixed-count-minimum",
+      "lean_fragment": "/-- The least depth over placements of exactly k sites carrying −κ in a chain of N sites. -/\nnoncomputable def garciaFernandezOpenCircuitMinDepth (N k : ℕ) : ℕ :=\n  sInf {d | ∃ S : Finset ℕ, S ⊆ Finset.Icc 1 N ∧ S.card = k ∧\n    garciaFernandezOpenCircuitDepth (garciaFernandezOpenCircuit N S) = d}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Conjecture 1. For every odd $N$ and every integer $0<\\kappa_-\\le (N-1)/2$, $d_{\\min}(N,\\kappa_-)=(N+3)/2-\\kappa_-$.",
+      "id": "odd-formula",
+      "lean_fragment": "/-- Conjecture 1, equation (60). -/\ndef garciaFernandezOpenCircuitConjectureOne : Prop :=\n  ∀ N k : ℕ, Odd N → 0 < k → k ≤ (N - 1) / 2 →\n    garciaFernandezOpenCircuitMinDepth N k = (N + 3) / 2 - k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Conjecture 2. For every even $N$ and every integer $0<\\kappa_-\\le N/2$, $d_{\\min}(N,\\kappa_-)=(N+4)/2-\\kappa_-$.",
+      "id": "even-formula",
+      "lean_fragment": "/-- Conjecture 2, equation (62). -/\ndef garciaFernandezOpenCircuitConjectureTwo : Prop :=\n  ∀ N k : ℕ, Even N → 0 < k → k ≤ N / 2 →\n    garciaFernandezOpenCircuitMinDepth N k = (N + 4) / 2 - k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $d_{\\min}(N,\\kappa_-)$ for the least depth over all placements of exactly $\\kappa_-$ inhomogeneities equal to $-\\kappa$ in an open chain of $N$ sites. Are both of the following formulas valid over their stated ranges?\n\n- Conjecture 1. For every odd $N$ and every integer $0<\\kappa_-\\le (N-1)/2$, $d_{\\min}(N,\\kappa_-)=(N+3)/2-\\kappa_-$.\n- Conjecture 2. For every even $N$ and every integer $0<\\kappa_-\\le N/2$, $d_{\\min}(N,\\kappa_-)=(N+4)/2-\\kappa_-$.",
+      "id": "combined-statement",
+      "lean_fragment": "/-- The two minimum-depth formulas in §3.2.1 of arXiv:2607.02093v1. -/\ndef wishpool_target_prop : Prop :=\n  garciaFernandezOpenCircuitConjectureOne ∧ garciaFernandezOpenCircuitConjectureTwo",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Miguel García Fernández, Chiara Paletta, and Ana L. Retore. Open-boundary integrable quantum circuits with different geometries. arXiv:2607.02093v1, 2 July 2026. §3.2.1, printed and PDF p. 19, Conjectures 1 and 2, equations (60) and (62). Proposed placements are in (61) and (63). The gate products are Theorems 1 and 2, equations (42) and (53), on pp. 13–14. See also §3.1.2, p. 15, steps 1–3, and Figure 6 with its discussion on pp. 18–19.",
+      "id": "source-attribution",
+      "lean_fragment": "/-- The two minimum-depth formulas in §3.2.1 of arXiv:2607.02093v1. -/\ndef wishpool_target_prop : Prop :=\n  garciaFernandezOpenCircuitConjectureOne ∧ garciaFernandezOpenCircuitConjectureTwo",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-37223421e680f2f394910972cdc19add987544ed",
+  "reading": {
+    "en": {
+      "contribution": "The Lean definitions express the signed gate geometry of Theorems 1 and 2, feasible layer assignments, and the two minimum-depth equalities over fixed-count placement classes.",
+      "credit": "Miguel García Fernández, Chiara Paletta and Ana L. Retore proposed Conjectures 1 and 2 and reported finite checks in arXiv:2607.02093v1, §3.2.1. TrureTuring records counterexamples to both formulas in OpenIntegrableCircuitDepthRefutation.result.",
+      "motivation": "The formulas would determine the least number of gate layers needed for one period within each class of circuits having a fixed number of minus inhomogeneities.",
+      "statement": "Write $d_{\\min}(N,\\kappa_-)$ for the least depth over all placements of exactly $\\kappa_-$ inhomogeneities equal to $-\\kappa$ in an open chain of $N$ sites. Are both of the following formulas valid over their stated ranges?\n\n- Conjecture 1. For every odd $N$ and every integer $0<\\kappa_-\\le (N-1)/2$, $d_{\\min}(N,\\kappa_-)=(N+3)/2-\\kappa_-$.\n- Conjecture 2. For every even $N$ and every integer $0<\\kappa_-\\le N/2$, $d_{\\min}(N,\\kappa_-)=(N+4)/2-\\kappa_-$.",
+      "title": "García Fernández–Paletta–Retore Conjectures 1 and 2 on the minimum depth of open-boundary integrable circuits"
+    },
+    "zh": {
+      "contribution": "Lean 目标按定理 1 和 2 生成每种正负号摆放的门支撑序列，定义合法排层，并分别陈述奇数和偶数链长上固定计数类的最小深度等式。",
+      "credit": "Miguel García Fernández、Chiara Paletta 与 Ana L. Retore 在 arXiv:2607.02093v1 第 3.2.1 节提出猜想 1 和 2 并报告有限检验。TrureTuring 的 OpenIntegrableCircuitDepthRefutation.result 给出两条公式的反例。",
+      "motivation": "若公式成立，只需链长和负号非均匀参数的个数，即可确定相应电路类实现一个演化周期所需的最少门层数。",
+      "statement": "对有 $N$ 个格点的开放链，令 $d_{\\min}(N,\\kappa_-)$ 为在恰有 $\\kappa_-$ 个格点取非均匀参数 $-\\kappa$ 的所有摆放方式中，电路深度的最小值。以下两条公式是否都在各自的适用范围内成立？\n\n- 猜想 1。对每个奇数 $N$ 及每个满足 $0<\\kappa_-\\le (N-1)/2$ 的整数 $\\kappa_-$，有 $d_{\\min}(N,\\kappa_-)=(N+3)/2-\\kappa_-$。\n- 猜想 2。对每个偶数 $N$ 及每个满足 $0<\\kappa_-\\le N/2$ 的整数 $\\kappa_-$，有 $d_{\\min}(N,\\kappa_-)=(N+4)/2-\\kappa_-$。",
+      "title": "García Fernández、Paletta 与 Retore 关于开放边界可积电路最小深度的猜想 1 和 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-113705-F234-GarciaFernandezPalettaRetoreOpenCircuitDepth",
+  "review_scope": {
+    "boundary_cases": "The odd domain starts at N=3 and the even domain at N=2. At maximal sign counts the formulas give depth two. Both endpoint sign cases are included and site N never labels a bulk bond.",
+    "correspondence": {
+      "conclusion": "The class minimum is (N+3)/2−k for every admissible odd N,k and (N+4)/2−k for every admissible even N,k.",
+      "correspondence": "Right-to-left reading of the two products gives the frozen list's bond order. Strict layer order for shared sites is equivalent to scheduling by disjoint-support commutations. Each natural infimum is over a nonempty set in the guarded domain.",
+      "definitions": "Equations (33)–(34), (42), (53) and (54) fix site signs, gate supports and the normalized one-period order. Equation (59) and Fig. 6 explain the class and its depth variation.",
+      "hypotheses": "N and the number k of minus signs are natural numbers. The odd and even clauses require k>0 and have upper bounds (N−1)/2 and N/2 respectively. Placements are exactly the k-element subsets of the physical site interval.",
+      "reviewer": "site-review-l6z3x9YnNN1hf9arZe7WTPzsZpIAyc5Rr_jZFE1cUmo",
+      "scope": "The target covers both numbered minimum-depth equalities for the two signed inhomogeneities, measured in fundamental gate layers. Equations (61) and (63) describe proposed placements. The arbitrary-order integrability question and the three-type conjectures have their own statements.",
+      "source_statement": "Conjectures 1 and 2 are Eqs. (60) and (62) in §3.2.1, printed and PDF p. 19 of arXiv:2607.02093v1. They assert a least depth within each admissible fixed-count placement class."
+    },
+    "dependencies": "The frozen target imports Mathlib parity and natural lattices. The source correspondence uses §§3.1.1–3.2.1 and gate products (42) and (53). The downstream disproof separately imports the TrureTuring result.",
+    "domains": "Open chains at admitted natural lengths, sites 1 through N, all minus-sign subsets of the prescribed size, and natural layer counts for a list with N+1 fundamental gates.",
+    "nonvacuity": "Every count guard permits at least the first k sites as a placement. Giving each gate its own layer yields a feasible schedule. The independent N=11 and N=8 examples exercise both equalities.",
+    "preparer": "site-publication-37223421e680f2f394910972cdc19add987544ed",
+    "reviewer": "site-review-l6z3x9YnNN1hf9arZe7WTPzsZpIAyc5Rr_jZFE1cUmo",
+    "source_sha256": "da84575500b6a29e3265582a9bd16212fe65187473ae97472aa9660cd48d2375",
+    "target_digest": "4e007711b25dc669fa94f6dd98b8e800d5f36adadcf07b715cc9f1bda4a9378e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Miguel García Fernández",
+      "Chiara Paletta",
+      "Ana L. Retore"
+    ],
+    "locator": "§3.2.1, printed and PDF p. 19, Conjectures 1 and 2, equations (60) and (62). Proposed placements are in (61) and (63).",
+    "path": "README.md",
+    "prior_credit": "García Fernández, Paletta, and Retore proposed both formulas and reported finite checks. TrureTuring formally refuted both under the gate-layer convention above. The configurations at N = 11 with minus sites {4, 8} and N = 8 with minus sites {3, 6} admit respectively four and three layers, compared with the predicted five and four.",
+    "revision": "37223421e680f2f394910972cdc19add987544ed",
+    "sha256": "da84575500b6a29e3265582a9bd16212fe65187473ae97472aa9660cd48d2375"
+  },
+  "source_digest": "da84575500b6a29e3265582a9bd16212fe65187473ae97472aa9660cd48d2375",
+  "sources": {
+    "README.md": {
+      "sha256": "da84575500b6a29e3265582a9bd16212fe65187473ae97472aa9660cd48d2375"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Ring.Parity\nimport Mathlib.Order.Lattice.Nat\n\n/-- The sites acted on by the bulk gate U between sites j and j + 1. -/\ndef garciaFernandezOpenCircuitBulkSites (j : ℕ) : Finset ℕ := {j, j + 1}\n\n/-- The gate supports in time order for the set S of sites carrying −κ.\nThe order is obtained by reading the products in (42) and (53) from right to left. -/\ndef garciaFernandezOpenCircuit (N : ℕ) (S : Finset ℕ) : List (Finset ℕ) :=\n  let bulkIndices := List.range' 1 (N - 1)\n  let descending :=\n    (bulkIndices.filter fun j => j ∉ S).reverse.map garciaFernandezOpenCircuitBulkSites\n  if N ∈ S then\n    descending ++ [{1}] ++\n      (bulkIndices.filter fun j => j ∈ S).map garciaFernandezOpenCircuitBulkSites ++ [{N}]\n  else\n    -- Here N is outside S, so the final filter introduces no gate on bond N.\n    [{N}] ++ descending ++ [{1}] ++\n      ((List.range' 1 N).filter fun j => j ∈ S).map garciaFernandezOpenCircuitBulkSites\n\n/-- Every gate gets a layer below L. Gates sharing a site keep their time order. -/\ndef garciaFernandezOpenCircuitRunsIn (w : List (Finset ℕ)) (L : ℕ) : Prop :=\n  ∃ f : ℕ → ℕ, (∀ i < w.length, f i < L) ∧\n    ∀ j < w.length, ∀ i < j,\n      (w.getD i {1} ∩ w.getD j {1}).Nonempty → f i < f j\n\n/-- The least layer count of this gate list. -/\nnoncomputable def garciaFernandezOpenCircuitDepth (w : List (Finset ℕ)) : ℕ :=\n  sInf {L | garciaFernandezOpenCircuitRunsIn w L}\n\n/-- The least depth over placements of exactly k sites carrying −κ in a chain of N sites. -/\nnoncomputable def garciaFernandezOpenCircuitMinDepth (N k : ℕ) : ℕ :=\n  sInf {d | ∃ S : Finset ℕ, S ⊆ Finset.Icc 1 N ∧ S.card = k ∧\n    garciaFernandezOpenCircuitDepth (garciaFernandezOpenCircuit N S) = d}\n\n/-- Conjecture 1, equation (60). -/\ndef garciaFernandezOpenCircuitConjectureOne : Prop :=\n  ∀ N k : ℕ, Odd N → 0 < k → k ≤ (N - 1) / 2 →\n    garciaFernandezOpenCircuitMinDepth N k = (N + 3) / 2 - k\n\n/-- Conjecture 2, equation (62). -/\ndef garciaFernandezOpenCircuitConjectureTwo : Prop :=\n  ∀ N k : ℕ, Even N → 0 < k → k ≤ N / 2 →\n    garciaFernandezOpenCircuitMinDepth N k = (N + 4) / 2 - k\n\n/-- The two minimum-depth formulas in §3.2.1 of arXiv:2607.02093v1. -/\ndef wishpool_target_prop : Prop :=\n  garciaFernandezOpenCircuitConjectureOne ∧ garciaFernandezOpenCircuitConjectureTwo\n",
+    "state": "preparing",
+    "target_digest": "4e007711b25dc669fa94f6dd98b8e800d5f36adadcf07b715cc9f1bda4a9378e"
+  },
+  "target_id": "proposition"
+}

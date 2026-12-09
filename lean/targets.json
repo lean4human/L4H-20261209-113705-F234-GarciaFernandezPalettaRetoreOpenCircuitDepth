@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-113705-F234-GarciaFernandezPalettaRetoreOpenCircuitDepth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Write $d_{\\min}(N,\\kappa_-)$ for the least depth over all placements of exactly $\\kappa_-$ inhomogeneities equal to $-\\kappa$ in an open chain of $N$ sites. Are both of the following formulas valid over their stated ranges?\n\n- Conjecture 1. For every odd $N$ and every integer $0<\\kappa_-\\le (N-1)/2$, $d_{\\min}(N,\\kappa_-)=(N+3)/2-\\kappa_-$.\n- Conjecture 2. For every even $N$ and every integer $0<\\kappa_-\\le N/2$, $d_{\\min}(N,\\kappa_-)=(N+4)/2-\\kappa_-$.",
+          "title": "García Fernández–Paletta–Retore Conjectures 1 and 2 on the minimum depth of open-boundary integrable circuits",
+          "value": "The formulas would determine the least number of gate layers needed for one period within each class of circuits having a fixed number of minus inhomogeneities."
+        },
+        "zh": {
+          "statement": "对有 $N$ 个格点的开放链，令 $d_{\\min}(N,\\kappa_-)$ 为在恰有 $\\kappa_-$ 个格点取非均匀参数 $-\\kappa$ 的所有摆放方式中，电路深度的最小值。以下两条公式是否都在各自的适用范围内成立？\n\n- 猜想 1。对每个奇数 $N$ 及每个满足 $0<\\kappa_-\\le (N-1)/2$ 的整数 $\\kappa_-$，有 $d_{\\min}(N,\\kappa_-)=(N+3)/2-\\kappa_-$。\n- 猜想 2。对每个偶数 $N$ 及每个满足 $0<\\kappa_-\\le N/2$ 的整数 $\\kappa_-$，有 $d_{\\min}(N,\\kappa_-)=(N+4)/2-\\kappa_-$。",
+          "title": "García Fernández、Paletta 与 Retore 关于开放边界可积电路最小深度的猜想 1 和 2",
+          "value": "若公式成立，只需链长和负号非均匀参数的个数，即可确定相应电路类实现一个演化周期所需的最少门层数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Miguel García Fernández",
+          "Chiara Paletta",
+          "Ana L. Retore"
+        ],
+        "locator": "§3.2.1, printed and PDF p. 19, Conjectures 1 and 2, equations (60) and (62). Proposed placements are in (61) and (63).",
+        "path": "README.md",
+        "prior_credit": "García Fernández, Paletta, and Retore proposed both formulas and reported finite checks. TrureTuring formally refuted both under the gate-layer convention above. The configurations at N = 11 with minus sites {4, 8} and N = 8 with minus sites {3, 6} admit respectively four and three layers, compared with the predicted five and four.",
+        "revision": "37223421e680f2f394910972cdc19add987544ed",
+        "sha256": "da84575500b6a29e3265582a9bd16212fe65187473ae97472aa9660cd48d2375"
+      },
+      "state": "preparing",
+      "target_digest": "4e007711b25dc669fa94f6dd98b8e800d5f36adadcf07b715cc9f1bda4a9378e"
+    }
+  }
 }
